@@ -1,0 +1,83 @@
+/* Colores y tipografía generales */
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #202538;
+  background: #f0f2fa;
+  --acento: #4338a6;
+  --secundario: #525b71;
+  --borde: #c9cde0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.agenda {
+  width: min(100% - 2rem, 44rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 8vw, 5rem) 0 3rem;
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(3rem, 10vw, 5rem); line-height: 1; letter-spacing: -0.07em; }
+h1 span { color: var(--acento); }
+header p { margin-top: 0.85rem; color: var(--secundario); }
+h2 { font-size: 1.35rem; }
+
+/* Formulario y estados de interacción */
+.panel {
+  margin-top: 2rem;
+  padding: clamp(1.15rem, 4vw, 2rem);
+  border: 1px solid var(--borde);
+  border-radius: 1.25rem;
+  background: #fff;
+}
+
+form, .campo { display: grid; }
+form { gap: 1rem; margin-top: 1.25rem; }
+.campo { gap: 0.4rem; min-width: 0; }
+label { font-weight: 650; }
+
+input, button { font: inherit; border-radius: 0.6rem; }
+input { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0.6rem 0.75rem; border: 1px solid var(--borde); }
+button {
+  justify-self: start;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  background: var(--acento);
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover { background: #332784; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+#aviso:empty { margin-top: -1rem; }
+#aviso { color: var(--secundario); }
+
+/* Lista y mensaje cuando todavía no hay eventos */
+.eventos { margin-top: 2rem; }
+#lista-eventos { display: grid; gap: 0.65rem; padding: 0; list-style: none; }
+#lista-eventos li, .estado-vacio {
+  padding: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.75rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+#lista-eventos time { display: block; margin-top: 0.25rem; color: var(--secundario); }
+.estado-vacio { margin-top: 1rem; border-style: dashed; color: var(--secundario); }
+
+/* Controles de edición alineados con el contenido de cada fila */
+.fila-evento {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.editor-evento { grid-template-columns: minmax(0, 1fr) auto; margin-top: 0; }
+.acciones-evento { display: flex; gap: 0.5rem; }
+.boton-icono { min-width: 2.75rem; min-height: 2.75rem; padding: 0.4rem; }
+.asa-evento { cursor: grab; touch-action: none; font-size: 1.4rem; }
+#lista-eventos .arrastrando { border-color: var(--acento); }
+.arrastrando .asa-evento { cursor: grabbing; }
